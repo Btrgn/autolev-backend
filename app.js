@@ -51,6 +51,26 @@ app.use('/api/car-check', carCheckRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/upload', uploadRoutes)
 
+// Root endpoint
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'AutoLev API is running!',
+    version: '1.0.0',
+    timestamp: new Date().toISOString(),
+    endpoints: {
+      auth: '/api/auth',
+      listings: '/api/listings',
+      dealers: '/api/dealers',
+      favorites: '/api/favorites',
+      messages: '/api/messages',
+      carCheck: '/api/car-check',
+      payments: '/api/payments',
+      upload: '/api/upload',
+      health: '/api/health'
+    }
+  })
+})
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ 
